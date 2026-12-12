@@ -1,0 +1,574 @@
+{
+  "userProfile": {
+    "id": "usr_01",
+    "name": "Arjun Mehta",
+    "handle": "@arjun.reads",
+    "email": "arjun.mehta@kathabox.in",
+    "avatarPath": "file:///android_asset/mock_data/images/user_avatar.jpg",
+    "membershipLabel": "KathaBox Listener",
+    "walletBalanceInr": 495,
+    "streakDays": 12,
+    "totalMinutesListened": 340,
+    "defaultPurchasedBookIds": ["bk_02"]
+  },
+  "banner": {
+    "title": "Discover Stories\nThat Inspire You",
+    "subtitle": "Audio & Readable Books from ₹99",
+    "imagePath": "file:///android_asset/mock_data/images/hero_rocket.jpg"
+  },
+  "categories": ["All", "Fiction", "Self-Help", "Business", "Sci-Fi"],
+  "authors": [
+    {
+      "id": "auth_01",
+      "name": "Kabir",
+      "fullName": "Kabir Sen",
+      "specialty": "Creative Thinking & Design",
+      "bio": "Bestselling storyteller and design thinker crafting practical guides on creativity and craft.",
+      "followersCount": "48.2K",
+      "booksCount": 6,
+      "bgHex": "#FDE68A",
+      "avatarPath": "file:///android_asset/mock_data/images/author_kabir.png"
+    },
+    {
+      "id": "auth_02",
+      "name": "Meera",
+      "fullName": "Meera Nair",
+      "specialty": "Contemporary Fiction",
+      "bio": "Award-winning novelist known for atmospheric Indian tales blending memory, moonlit journeys, and hope.",
+      "followersCount": "62.5K",
+      "booksCount": 8,
+      "bgHex": "#67E8F9",
+      "avatarPath": "file:///android_asset/mock_data/images/author_meera.png"
+    },
+    {
+      "id": "auth_03",
+      "name": "Vikram",
+      "fullName": "Vikram Rao",
+      "specialty": "Personal Finance & Habits",
+      "bio": "Financial educator turning complex wealth and compounding ideas into crisp 2-hour audiobooks.",
+      "followersCount": "91.0K",
+      "booksCount": 5,
+      "bgHex": "#FCD34D",
+      "avatarPath": "file:///android_asset/mock_data/images/author_vikram.png"
+    },
+    {
+      "id": "auth_04",
+      "name": "Ananya",
+      "fullName": "Ananya Iyer",
+      "specialty": "Mindfulness & Focus",
+      "bio": "Cognitive scientist and narrator helping busy readers reclaim deep focus in an always-on world.",
+      "followersCount": "54.1K",
+      "booksCount": 4,
+      "bgHex": "#93C5FD",
+      "avatarPath": "file:///android_asset/mock_data/images/author_ananya.png"
+    },
+    {
+      "id": "auth_05",
+      "name": "Rohan",
+      "fullName": "Rohan Kulkarni",
+      "specialty": "Speculative Sci-Fi",
+      "bio": "Astrophysicist turned sci-fi audio dramatist exploring orbital cities and human resilience.",
+      "followersCount": "37.8K",
+      "booksCount": 4,
+      "bgHex": "#C4B5FD",
+      "avatarPath": "file:///android_asset/mock_data/images/author_rohan.png"
+    },
+    {
+      "id": "auth_06",
+      "name": "Diya",
+      "fullName": "Diya Kapoor",
+      "specialty": "Product & Craft",
+      "bio": "Former studio director sharing stories on visual storytelling, typography, and humane software.",
+      "followersCount": "29.4K",
+      "booksCount": 3,
+      "bgHex": "#FDA4AF",
+      "avatarPath": "file:///android_asset/mock_data/images/author_diya.png"
+    }
+  ],
+  "books": [
+    {
+      "id": "bk_01",
+      "title": "The Creative Blueprint",
+      "subtitle": "Unlocking Everyday Imagination in Work & Life",
+      "authorId": "auth_01",
+      "authorName": "Kabir Sen",
+      "narratorName": "Kabir Sen",
+      "category": "Self-Help",
+      "priceInr": 99,
+      "originalPriceInr": 299,
+      "rating": 4.9,
+      "reviewsCount": 1420,
+      "chaptersCountLabel": "6 Chapters",
+      "durationLabel": "2Hr 15Min",
+      "readTimeLabel": "1Hr 40Min Read",
+      "coverPath": "file:///android_asset/mock_data/images/cover_creative.jpg",
+      "accentHex": "#FF6B35",
+      "supportsAudio": true,
+      "supportsRead": true,
+      "description": "Why do breakthrough ideas arrive in the shower or on an evening walk rather than at a crowded desk? Kabir Sen breaks down the neuroscience and daily rituals of creative momentum. Listen to the warm studio-paced narration or switch seamlessly to the distraction-free book reader with synced chapter bookmarks.",
+      "chapters": [
+        {
+          "id": "bk_01_ch_01",
+          "number": 1,
+          "title": "Introduction: The Spark",
+          "durationLabel": "2 Min 43 Sec",
+          "durationSeconds": 163,
+          "readMinutes": 3,
+          "isPreviewFree": true,
+          "contentText": "Creativity is rarely a bolt of lightning. More often, it is a quiet conversation between two ordinary observations that had never been introduced before.\n\nEvery morning, before notifications clamor for your attention, your mind sits in a rare corridor of calm. In this opening chapter, we explore how protecting just twenty minutes of unhurried curiosity transforms the way you solve problems, write stories, and build meaningful projects.\n\nWhether you are listening during your morning commute or reading at night, notice how ideas accelerate when you stop chasing perfection on the very first page."
+        },
+        {
+          "id": "bk_01_ch_02",
+          "number": 2,
+          "title": "How To Start Creating Daily?",
+          "durationLabel": "3 Min 18 Sec",
+          "durationSeconds": 198,
+          "readMinutes": 4,
+          "isPreviewFree": true,
+          "contentText": "Most people wait for inspiration to feel ready. Seasoned creators flip the equation: they show up with a small, repeatable ritual and invite inspiration to catch up.\n\nStart with a 'sketchbook rule'—give yourself permission to produce rough drafts without judgment for fifteen minutes. A designer draws five imperfect thumbnails before finding one balanced layout; a writer scribbles three messy openings before discovering the true voice of the scene.\n\nSmall daily reps build creative confidence faster than rare bursts of marathon effort."
+        },
+        {
+          "id": "bk_01_ch_03",
+          "number": 3,
+          "title": "Constraints As Your Superpower",
+          "durationLabel": "4 Min 05 Sec",
+          "durationSeconds": 245,
+          "readMinutes": 5,
+          "isPreviewFree": false,
+          "contentText": "A blank canvas with infinite options often freezes the mind. Give a filmmaker a single room, three actors, and one lantern, and suddenly every shadow matters.\n\nConstraints strip away decision fatigue. When you limit your palette to three colors, or limit a story chapter to six hundred words, your brain shifts from endless browsing to inventive synthesis.\n\nTry choosing one constraint for your next project: half the time, half the tools, or twice the clarity."
+        },
+        {
+          "id": "bk_01_ch_04",
+          "number": 4,
+          "title": "The Art of Quiet Observation",
+          "durationLabel": "3 Min 52 Sec",
+          "durationSeconds": 232,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "Great storytellers and designers are collectors of small details: the cadence of rain on a tin awning, the warm glow of a bookstore lamp, or the pause before someone answers a difficult question.\n\nKeep a pocket notebook or voice memo folder dedicated purely to noticed moments. Within a month, you will never run out of authentic material."
+        },
+        {
+          "id": "bk_01_ch_05",
+          "number": 5,
+          "title": "Finishing What You Begin",
+          "durationLabel": "4 Min 40 Sec",
+          "durationSeconds": 280,
+          "readMinutes": 5,
+          "isPreviewFree": false,
+          "contentText": "Starting feels electric; the middle feels foggy; finishing builds mastery. When a project hits resistance around seventy percent completion, resist the urge to abandon it for a shiny new idea.\n\nBreak the final stretch into visible milestones, ship a version to one trusted friend, and let real feedback sharpen your craft."
+        },
+        {
+          "id": "bk_01_ch_06",
+          "number": 6,
+          "title": "Epilogue: Your Living Library",
+          "durationLabel": "3 Min 10 Sec",
+          "durationSeconds": 190,
+          "readMinutes": 3,
+          "isPreviewFree": false,
+          "contentText": "Every book you read and every story you hear becomes part of your internal studio. Revisit ideas that moved you, combine them with your lived experience, and share your own work generously."
+        }
+      ]
+    },
+    {
+      "id": "bk_02",
+      "title": "Moonlight Over Terraces",
+      "subtitle": "A Warm Tale of Memory, Tea & Mountain Letters",
+      "authorId": "auth_02",
+      "authorName": "Meera Nair",
+      "narratorName": "Meera Nair",
+      "category": "Fiction",
+      "priceInr": 99,
+      "originalPriceInr": 249,
+      "rating": 4.8,
+      "reviewsCount": 2180,
+      "chaptersCountLabel": "6 Chapters",
+      "durationLabel": "3Hr 05Min",
+      "readTimeLabel": "2Hr 20Min Read",
+      "coverPath": "file:///android_asset/mock_data/images/cover_moonlight.jpg",
+      "accentHex": "#7B6FF0",
+      "supportsAudio": true,
+      "supportsRead": true,
+      "description": "High above the misty terraced hills of Munnar sits a stone cottage where lost letters are sorted by lantern light. When Tara inherits her grandmother's brass postbox, every envelope reveals an unwritten chapter of love, courage, and quiet homecoming. Included in your library for instant audio & reading!",
+      "chapters": [
+        {
+          "id": "bk_02_ch_01",
+          "number": 1,
+          "title": "The Lantern On The Porch",
+          "durationLabel": "3 Min 12 Sec",
+          "durationSeconds": 192,
+          "readMinutes": 4,
+          "isPreviewFree": true,
+          "contentText": "By six in the evening, clouds drifted straight through the cedar veranda like guests who already knew where the kettle sat.\n\nTara set the brass lantern beside the wooden step and turned the key in the rusted postbox. Inside lay three cream envelopes tied with faded saffron ribbon, postmarked nineteen eighty-four.\n\nThe hills outside shimmered under a silver crescent moon, and for the first time in months, the city felt wonderfully far away."
+        },
+        {
+          "id": "bk_02_ch_02",
+          "number": 2,
+          "title": "Letters From The Valley",
+          "durationLabel": "4 Min 08 Sec",
+          "durationSeconds": 248,
+          "readMinutes": 5,
+          "isPreviewFree": true,
+          "contentText": "The first letter smelled faintly of cardamom and cedarwood. Its ink was steady, slanted slightly toward the right margin as though the writer were leaning forward to tell a secret.\n\n'If you ever reach the ridge before monsoon,' the letter began, 'listen for the third bend of the stream. That is where we buried the copper compass.'"
+        },
+        {
+          "id": "bk_02_ch_03",
+          "number": 3,
+          "title": "The Tea Maker's Map",
+          "durationLabel": "3 Min 45 Sec",
+          "durationSeconds": 225,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "At dawn, mist peeled back from the emerald tea terraces row by row. Old Narayan at the corner stall recognized the handwriting before Tara finished unfolding the page.\n\nHe poured two glasses of steaming ginger chai and pointed toward the stone footpath winding past the silver oaks."
+        },
+        {
+          "id": "bk_02_ch_04",
+          "number": 4,
+          "title": "Rain On Tin Roofs",
+          "durationLabel": "4 Min 20 Sec",
+          "durationSeconds": 260,
+          "readMinutes": 5,
+          "isPreviewFree": false,
+          "contentText": "Monsoon arrived without warning—first as three heavy drops on dry leaves, then as a joyful drumbeat across every tin roof in the valley.\n\nSheltered inside the stone library, Tara discovered the second journal tucked behind an atlas of southern rivers."
+        },
+        {
+          "id": "bk_02_ch_05",
+          "number": 5,
+          "title": "The Copper Compass",
+          "durationLabel": "3 Min 55 Sec",
+          "durationSeconds": 235,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "Beneath a moss-covered boulder beside the singing brook, the soil gave way easily. Wrapped in oiled canvas rested a small compass engraved with two initials and the coordinates of home."
+        },
+        {
+          "id": "bk_02_ch_06",
+          "number": 6,
+          "title": "Morning At Cedar Cottage",
+          "durationLabel": "3 Min 30 Sec",
+          "durationSeconds": 210,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "Some journeys take us across oceans; others bring us back to a quiet wooden porch with a warm cup of tea and a story finally whole."
+        }
+      ]
+    },
+    {
+      "id": "bk_03",
+      "title": "Rupees & Quiet Wealth",
+      "subtitle": "Simple Habits for Long-Term Peace in INR",
+      "authorId": "auth_03",
+      "authorName": "Vikram Rao",
+      "narratorName": "Vikram Rao",
+      "category": "Business",
+      "priceInr": 99,
+      "originalPriceInr": 349,
+      "rating": 4.9,
+      "reviewsCount": 3105,
+      "chaptersCountLabel": "5 Chapters",
+      "durationLabel": "1Hr 55Min",
+      "readTimeLabel": "1Hr 25Min Read",
+      "coverPath": "file:///android_asset/mock_data/images/cover_money.png",
+      "accentHex": "#10B981",
+      "supportsAudio": true,
+      "supportsRead": true,
+      "description": "Forget intimidating spreadsheets and noisy stock tips. Vikram Rao explains emergency buffers, SIP compounding, mindful spending, and calm wealth building specifically for Indian households—in clear, practical chapters you can listen to or read in one weekend.",
+      "chapters": [
+        {
+          "id": "bk_03_ch_01",
+          "number": 1,
+          "title": "Why Calm Beats Hype",
+          "durationLabel": "2 Min 50 Sec",
+          "durationSeconds": 170,
+          "readMinutes": 3,
+          "isPreviewFree": true,
+          "contentText": "True wealth is rarely loud. It looks like sleeping peacefully because six months of expenses sit safely in a liquid buffer, and knowing your monthly investments run automatically on the fifth of every month.\n\nMost financial stress comes not from earning too little, but from lacking a simple system."
+        },
+        {
+          "id": "bk_03_ch_02",
+          "number": 2,
+          "title": "The First ₹10,000 Habit",
+          "durationLabel": "3 Min 40 Sec",
+          "durationSeconds": 220,
+          "readMinutes": 4,
+          "isPreviewFree": true,
+          "contentText": "Before chasing complex portfolios, master the art of paying your future self first. Even a modest monthly transfer compounds quietly over ten, fifteen, and twenty years.\n\nConsistency beats clever timing every single decade."
+        },
+        {
+          "id": "bk_03_ch_03",
+          "number": 3,
+          "title": "Avoiding Lifestyle Traps",
+          "durationLabel": "4 Min 15 Sec",
+          "durationSeconds": 255,
+          "readMinutes": 5,
+          "isPreviewFree": false,
+          "contentText": "Every pay raise brings a quiet fork in the road: upgrade every subscription overnight, or split the raise in half—half for joy today, half for freedom tomorrow."
+        },
+        {
+          "id": "bk_03_ch_04",
+          "number": 4,
+          "title": "The Power of Compounding Time",
+          "durationLabel": "3 Min 58 Sec",
+          "durationSeconds": 238,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "Compounding looks invisible in year one and magical in year twelve. Patience is the secret multiplier that nobody can sell you."
+        },
+        {
+          "id": "bk_03_ch_05",
+          "number": 5,
+          "title": "Your 1-Page Money Map",
+          "durationLabel": "3 Min 22 Sec",
+          "durationSeconds": 202,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "If your entire financial plan cannot fit clearly on one index card, it is too fragile. Automate savings, insure the essentials, and spend guilt-free on what you genuinely love."
+        }
+      ]
+    },
+    {
+      "id": "bk_04",
+      "title": "Deep Focus Rituals",
+      "subtitle": "Reclaim Your Attention in 25-Minute Sprints",
+      "authorId": "auth_04",
+      "authorName": "Ananya Iyer",
+      "narratorName": "Ananya Iyer",
+      "category": "Self-Help",
+      "priceInr": 79,
+      "originalPriceInr": 199,
+      "rating": 4.7,
+      "reviewsCount": 980,
+      "chaptersCountLabel": "5 Chapters",
+      "durationLabel": "1Hr 40Min",
+      "readTimeLabel": "1Hr 15Min Read",
+      "coverPath": "file:///android_asset/mock_data/images/cover_focus.png",
+      "accentHex": "#6366F1",
+      "supportsAudio": true,
+      "supportsRead": true,
+      "description": "Learn how to quiet mental static, structure your mornings around deep cognitive flow, and finish meaningful work without burnout. Includes guided focus prompts in both audio and readable text.",
+      "chapters": [
+        {
+          "id": "bk_04_ch_01",
+          "number": 1,
+          "title": "The Cost of Micro-Distractions",
+          "durationLabel": "2 Min 35 Sec",
+          "durationSeconds": 155,
+          "readMinutes": 3,
+          "isPreviewFree": true,
+          "contentText": "Every quick glance at a buzzing screen leaves behind attention residue. Even after you put the phone face down, part of your working memory keeps replaying the message you saw.\n\nReclaiming focus starts with gentle environment design, not willpower."
+        },
+        {
+          "id": "bk_04_ch_02",
+          "number": 2,
+          "title": "The 25-Minute Anchor",
+          "durationLabel": "3 Min 10 Sec",
+          "durationSeconds": 190,
+          "readMinutes": 4,
+          "isPreviewFree": true,
+          "contentText": "Pick one single task. Close every unrelated tab. Set a timer for twenty-five minutes and promise yourself you only have to stay with this one problem until the chime."
+        },
+        {
+          "id": "bk_04_ch_03",
+          "number": 3,
+          "title": "Designing Low-Noise Mornings",
+          "durationLabel": "3 Min 44 Sec",
+          "durationSeconds": 224,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "How you spend the first thirty minutes of waking sets the emotional tempo for your entire day. Trade frantic scrolling for light, movement, and one clear intention."
+        },
+        {
+          "id": "bk_04_ch_04",
+          "number": 4,
+          "title": "Strategic Rest & Walks",
+          "durationLabel": "3 Min 18 Sec",
+          "durationSeconds": 198,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "Rest is not the opposite of productivity; it is the fuel tank that makes sharp thinking possible. A fifteen-minute walk without headphones refreshes memory retention dramatically."
+        },
+        {
+          "id": "bk_04_ch_05",
+          "number": 5,
+          "title": "Closing The Workday Cleanly",
+          "durationLabel": "2 Min 55 Sec",
+          "durationSeconds": 175,
+          "readMinutes": 3,
+          "isPreviewFree": false,
+          "contentText": "Write tomorrow's top two priorities on a sticky note before shutting your laptop. Your mind relaxes when it knows tomorrow already has a starting line."
+        }
+      ]
+    },
+    {
+      "id": "bk_05",
+      "title": "Orbital Station Seven",
+      "subtitle": "Signals From Beyond The Lunar Relay",
+      "authorId": "auth_05",
+      "authorName": "Rohan Kulkarni",
+      "narratorName": "Rohan Kulkarni",
+      "category": "Sci-Fi",
+      "priceInr": 99,
+      "originalPriceInr": 279,
+      "rating": 4.9,
+      "reviewsCount": 1640,
+      "chaptersCountLabel": "5 Chapters",
+      "durationLabel": "2Hr 45Min",
+      "readTimeLabel": "2Hr 00Min Read",
+      "coverPath": "file:///android_asset/mock_data/images/cover_cosmos.png",
+      "accentHex": "#0EA5E9",
+      "supportsAudio": true,
+      "supportsRead": true,
+      "description": "A gripping Indian space-opera audiobook set aboard a solar-sail observatory orbiting Jupiter's icy moon Europa. When acoustic technician Dev intercepts a rhythmic pulse beneath the ice crust, the crew has forty-eight hours to decode it.",
+      "chapters": [
+        {
+          "id": "bk_05_ch_01",
+          "number": 1,
+          "title": "Static Over Europa",
+          "durationLabel": "3 Min 05 Sec",
+          "durationSeconds": 185,
+          "readMinutes": 4,
+          "isPreviewFree": true,
+          "contentText": "In deep orbit, silence is never empty—it hums with solar wind, coolant pumps, and the faint metallic sigh of hull plates warming in sunlight.\n\nDev adjusted his acoustic headset at 03:14 station time when the hydrophone probe three kilometers under Europa's ice sent back a clean three-beat chime."
+        },
+        {
+          "id": "bk_05_ch_02",
+          "number": 2,
+          "title": "The Ice Core Telemetry",
+          "durationLabel": "3 Min 50 Sec",
+          "durationSeconds": 230,
+          "readMinutes": 4,
+          "isPreviewFree": true,
+          "contentText": "Commander Leena leaned over the amber waveform display. Natural thermal vents cracked irregularly; this rhythm repeated every eleven seconds with mathematical grace."
+        },
+        {
+          "id": "bk_05_ch_03",
+          "number": 3,
+          "title": "Solar Sail Burn",
+          "durationLabel": "4 Min 12 Sec",
+          "durationSeconds": 252,
+          "readMinutes": 5,
+          "isPreviewFree": false,
+          "contentText": "To maintain line-of-sight before Jupiter eclipsed the relay dish, the crew angled forty-meter gold sails toward the distant sun and held their breath."
+        },
+        {
+          "id": "bk_05_ch_04",
+          "number": 4,
+          "title": "Below The Frozen Ocean",
+          "durationLabel": "4 Min 30 Sec",
+          "durationSeconds": 270,
+          "readMinutes": 5,
+          "isPreviewFree": false,
+          "contentText": "The autonomous glider slipped through the dark ocean tunnel, illuminating bioluminescent ribbons swaying around hydrothermal towers."
+        },
+        {
+          "id": "bk_05_ch_05",
+          "number": 5,
+          "title": "Transmission Received",
+          "durationLabel": "3 Min 48 Sec",
+          "durationSeconds": 228,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "Back on Earth, morning tea steamed in Bengaluru while the first crystal-clear audio beacon from Europa echoed across the observatory speakers."
+        }
+      ]
+    },
+    {
+      "id": "bk_06",
+      "title": "Craft of Humane Interfaces",
+      "subtitle": "Designing Warm Apps People Love",
+      "authorId": "auth_06",
+      "authorName": "Diya Kapoor",
+      "narratorName": "Diya Kapoor",
+      "category": "Business",
+      "priceInr": 129,
+      "originalPriceInr": 399,
+      "rating": 4.8,
+      "reviewsCount": 875,
+      "chaptersCountLabel": "5 Chapters",
+      "durationLabel": "2Hr 10Min",
+      "readTimeLabel": "1Hr 45Min Read",
+      "coverPath": "file:///android_asset/mock_data/images/cover_design.png",
+      "accentHex": "#F97316",
+      "supportsAudio": true,
+      "supportsRead": true,
+      "description": "What makes a digital product feel effortless and warm? Diya Kapoor shares studio stories on typography hierarchy, tactile micro-interactions, accessible spacing, and designing software with heart.",
+      "chapters": [
+        {
+          "id": "bk_06_ch_01",
+          "number": 1,
+          "title": "First Impressions & Breathing Room",
+          "durationLabel": "2 Min 58 Sec",
+          "durationSeconds": 178,
+          "readMinutes": 3,
+          "isPreviewFree": true,
+          "contentText": "Whitespace is not empty space—it is calm air that lets every headline, button, and illustration speak clearly without shouting.\n\nWhen users open an app for the first time, clarity creates instant trust."
+        },
+        {
+          "id": "bk_06_ch_02",
+          "number": 2,
+          "title": "Color With Intention",
+          "durationLabel": "3 Min 25 Sec",
+          "durationSeconds": 205,
+          "readMinutes": 4,
+          "isPreviewFree": true,
+          "contentText": "Great interfaces rely on quiet neutral canvases punctuated by one warm primary accent and one thoughtful secondary highlight. Restraint makes action buttons unmistakable."
+        },
+        {
+          "id": "bk_06_ch_03",
+          "number": 3,
+          "title": "Typography That Speaks",
+          "durationLabel": "3 Min 40 Sec",
+          "durationSeconds": 220,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "Pairing a friendly geometric display typeface with generous line height turns dense screens into inviting editorial pages."
+        },
+        {
+          "id": "bk_06_ch_04",
+          "number": 4,
+          "title": "Motion & Tactile Feedback",
+          "durationLabel": "3 Min 15 Sec",
+          "durationSeconds": 195,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "Spring physics and subtle confirmation states tell the reader's hand that the interface heard them."
+        },
+        {
+          "id": "bk_06_ch_05",
+          "number": 5,
+          "title": "Designing For Real Lives",
+          "durationLabel": "3 Min 32 Sec",
+          "durationSeconds": 212,
+          "readMinutes": 4,
+          "isPreviewFree": false,
+          "contentText": "Behind every tap is a human being—often holding a phone with one hand on a train. Design with empathy, and technology disappears into usefulness."
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif_01",
+      "title": "₹99 Weekend Bestseller Drop",
+      "message": "The Creative Blueprint by Kabir Sen is now available in Audio & Read for ₹99.",
+      "timeAgo": "2h ago",
+      "isUnread": true,
+      "bookId": "bk_01"
+    },
+    {
+      "id": "notif_02",
+      "title": "12-Day Reading Streak!",
+      "message": "You listened or read for 25+ minutes 12 days in a row. Keep going!",
+      "timeAgo": "Yesterday",
+      "isUnread": true,
+      "bookId": "bk_02"
+    },
+    {
+      "id": "notif_03",
+      "title": "New Sci-Fi Release",
+      "message": "Orbital Station Seven by Rohan Kulkarni has 2 free preview chapters.",
+      "timeAgo": "3d ago",
+      "isUnread": false,
+      "bookId": "bk_05"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KathaBox",
+  "description": "Audiobooks and readable books starting at ₹99 INR with chapter audio playback, immersive reader mode, and offline JSON catalog.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
