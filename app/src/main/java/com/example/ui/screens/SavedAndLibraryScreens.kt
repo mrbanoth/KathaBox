@@ -203,6 +203,7 @@ fun LibraryScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             KathaAsyncImage(
                                 modelPath = book.coverPath,
+                                fallbackPath = book.fallbackCoverPath,
                                 contentDescription = book.title,
                                 modifier = Modifier.size(72.dp),
                                 shape = RoundedCornerShape(14.dp)

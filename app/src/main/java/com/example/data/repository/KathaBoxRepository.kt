@@ -9,8 +9,10 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.data.model.Book
 import com.example.data.model.CatalogResponse
 import com.squareup.moshi.Moshi
+import com.squareup.moshi.Types
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -21,6 +23,11 @@ import kotlinx.coroutines.withContext
 private val Context.kathaBoxDataStore: DataStore<Preferences> by preferencesDataStore(
     name = "kathabox_prefs"
 )
+
+enum class AppRole(val label: String) {
+    READER("Reader / Listener"),
+    PUBLISHER("Author / Publisher")
+}
 
 data class UserPreferencesState(
     val purchasedBookIds: Set<String> = emptySet(),
@@ -33,6 +40,8 @@ data class UserPreferencesState(
     val readerFontSizeSp: Int = 18,
     val readerTheme: String = "Light",
     val darkModeEnabled: Boolean = false,
+    val activeRole: AppRole = AppRole.READER,
+    val userAddedBooks: List<Book> = emptyList(),
     val initialized: Boolean = false
 )
 
@@ -41,6 +50,9 @@ class KathaBoxRepository(private val context: Context) {
     private val moshi: Moshi = Moshi.Builder()
         .addLast(KotlinJsonAdapterFactory())
         .build()
+
+    private val bookListType = Types.newParameterizedType(List::class.java, Book::class.java)
+    private val bookListAdapter = moshi.adapter<List<Book>>(bookListType)
 
     private object Keys {
         val INITIALIZED = booleanPreferencesKey("initialized_v1")
@@ -54,9 +66,22 @@ class KathaBoxRepository(private val context: Context) {
         val READER_FONT_SIZE = intPreferencesKey("reader_font_size")
         val READER_THEME = stringPreferencesKey("reader_theme")
         val DARK_MODE = booleanPreferencesKey("dark_mode")
+        val ACTIVE_ROLE = stringPreferencesKey("active_role")
+        val USER_ADDED_BOOKS_JSON = stringPreferencesKey("user_added_books_json")
     }
 
     val userPreferencesFlow: Flow<UserPreferencesState> = context.kathaBoxDataStore.data.map { prefs ->
+        val addedJson = prefs[Keys.USER_ADDED_BOOKS_JSON]
+        val addedBooks = if (!addedJson.isNullOrBlank()) {
+            runCatching { bookListAdapter.fromJson(addedJson) }.getOrNull().orEmpty()
+        } else {
+            emptyList()
+        }
+        val roleName = prefs[Keys.ACTIVE_ROLE]
+        val role = runCatching {
+            if (roleName != null) AppRole.valueOf(roleName) else AppRole.READER
+        }.getOrDefault(AppRole.READER)
+
         UserPreferencesState(
             purchasedBookIds = prefs[Keys.PURCHASED_BOOKS] ?: emptySet(),
             savedBookIds = prefs[Keys.SAVED_BOOKS] ?: emptySet(),
@@ -68,23 +93,28 @@ class KathaBoxRepository(private val context: Context) {
             readerFontSizeSp = prefs[Keys.READER_FONT_SIZE] ?: 18,
             readerTheme = prefs[Keys.READER_THEME] ?: "Light",
             darkModeEnabled = prefs[Keys.DARK_MODE] ?: false,
+            activeRole = role,
+            userAddedBooks = addedBooks,
             initialized = prefs[Keys.INITIALIZED] ?: false
         )
     }
 
-    suspend fun loadMockCatalog(simulateInitialLoadMs: Long = 550L): CatalogResponse =
+    suspend fun loadRawMockJsonText(): String = withContext(Dispatchers.IO) {
+        context.assets.open("mock_data/kathabox_catalog.json")
+            .bufferedReader()
+            .use { it.readText() }
+    }
+
+    suspend fun loadMockCatalog(simulateInitialLoadMs: Long = 450L): CatalogResponse =
         withContext(Dispatchers.IO) {
             if (simulateInitialLoadMs > 0) {
                 delay(simulateInitialLoadMs)
             }
-            val json = context.assets.open("mock_data/kathabox_catalog.json")
-                .bufferedReader()
-                .use { it.readText() }
+            val json = loadRawMockJsonText()
             val adapter = moshi.adapter(CatalogResponse::class.java)
             val catalog = adapter.fromJson(json)
                 ?: throw IllegalStateException("Failed to parse mock_data/kathabox_catalog.json")
 
-            // Seed initial defaults once from the JSON mock data
             context.kathaBoxDataStore.edit { prefs ->
                 if (prefs[Keys.INITIALIZED] != true) {
                     prefs[Keys.INITIALIZED] = true
@@ -95,6 +125,36 @@ class KathaBoxRepository(private val context: Context) {
             }
             catalog
         }
+
+    fun serializeBooksToPrettyJson(books: List<Book>): String {
+        return bookListAdapter.indent("  ").toJson(books)
+    }
+
+    suspend fun addCustomBookToMockData(newBook: Book) {
+        context.kathaBoxDataStore.edit { prefs ->
+            val existing = prefs[Keys.USER_ADDED_BOOKS_JSON]?.let {
+                runCatching { bookListAdapter.fromJson(it) }.getOrNull()
+            }.orEmpty()
+            val updated = listOf(newBook) + existing
+            prefs[Keys.USER_ADDED_BOOKS_JSON] = bookListAdapter.toJson(updated)
+        }
+    }
+
+    suspend fun removeCustomBook(bookId: String) {
+        context.kathaBoxDataStore.edit { prefs ->
+            val existing = prefs[Keys.USER_ADDED_BOOKS_JSON]?.let {
+                runCatching { bookListAdapter.fromJson(it) }.getOrNull()
+            }.orEmpty()
+            val updated = existing.filterNot { it.id == bookId }
+            prefs[Keys.USER_ADDED_BOOKS_JSON] = bookListAdapter.toJson(updated)
+        }
+    }
+
+    suspend fun setActiveRole(role: AppRole) {
+        context.kathaBoxDataStore.edit { prefs ->
+            prefs[Keys.ACTIVE_ROLE] = role.name
+        }
+    }
 
     suspend fun toggleSavedBook(bookId: String) {
         context.kathaBoxDataStore.edit { prefs ->

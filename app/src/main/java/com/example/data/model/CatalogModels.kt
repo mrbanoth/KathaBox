@@ -19,6 +19,7 @@ data class UserProfile(
     val handle: String,
     val email: String,
     val avatarPath: String,
+    val fallbackAvatarPath: String = "file:///android_asset/mock_data/images/user_avatar.jpg",
     val membershipLabel: String,
     val walletBalanceInr: Int,
     val streakDays: Int,
@@ -43,7 +44,8 @@ data class Author(
     val followersCount: String,
     val booksCount: Int,
     val bgHex: String,
-    val avatarPath: String
+    val avatarPath: String,
+    val fallbackAvatarPath: String = "file:///android_asset/mock_data/images/author_kabir.png"
 )
 
 @JsonClass(generateAdapter = true)
@@ -63,11 +65,13 @@ data class Book(
     val durationLabel: String,
     val readTimeLabel: String,
     val coverPath: String,
+    val fallbackCoverPath: String = "file:///android_asset/mock_data/images/cover_creative.jpg",
     val accentHex: String,
     val supportsAudio: Boolean,
     val supportsRead: Boolean,
     val description: String,
-    val chapters: List<Chapter>
+    val chapters: List<Chapter>,
+    val isUserAdded: Boolean = false
 )
 
 @JsonClass(generateAdapter = true)
@@ -79,6 +83,7 @@ data class Chapter(
     val durationSeconds: Int,
     val readMinutes: Int,
     val isPreviewFree: Boolean,
+    val audioUrl: String = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
     val contentText: String
 )
 

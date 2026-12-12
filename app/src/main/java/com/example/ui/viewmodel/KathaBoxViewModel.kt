@@ -3,14 +3,17 @@ package com.example.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.audio.AudioEngineMode
 import com.example.audio.AudioPlaybackState
 import com.example.audio.AudiobookPlayerManager
 import com.example.data.model.AppNotification
 import com.example.data.model.Author
 import com.example.data.model.Book
+import com.example.data.model.CatalogResponse
 import com.example.data.model.Chapter
 import com.example.data.model.HeroBanner
 import com.example.data.model.UserProfile
+import com.example.data.repository.AppRole
 import com.example.data.repository.KathaBoxRepository
 import com.example.data.repository.UserPreferencesState
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,8 +36,12 @@ sealed interface CatalogUiState {
         val selectedCategory: String,
         val searchQuery: String,
         val selectedAuthorId: String?,
+        val liveMockJsonPreview: String,
         val prefs: UserPreferencesState
     ) : CatalogUiState {
+        val activeRole: AppRole
+            get() = prefs.activeRole
+
         val displayName: String
             get() = prefs.customUserName?.takeIf { it.isNotBlank() } ?: user.name
 
@@ -75,7 +82,7 @@ class KathaBoxViewModel(application: Application) : AndroidViewModel(application
     private val repository = KathaBoxRepository(application.applicationContext)
     val playerManager = AudiobookPlayerManager(application.applicationContext)
 
-    private val catalogFlow = MutableStateFlow<com.example.data.model.CatalogResponse?>(null)
+    private val catalogFlow = MutableStateFlow<CatalogResponse?>(null)
     private val loadErrorFlow = MutableStateFlow<String?>(null)
     private val selectedCategoryFlow = MutableStateFlow("All")
     private val searchQueryFlow = MutableStateFlow("")
@@ -100,7 +107,7 @@ class KathaBoxViewModel(application: Application) : AndroidViewModel(application
         selectedAuthorIdFlow,
         prefsFlow
     ) { values ->
-        val catalog = values[0] as com.example.data.model.CatalogResponse?
+        val catalog = values[0] as CatalogResponse?
         val error = values[1] as String?
         val category = values[2] as String
         val query = values[3] as String
@@ -110,18 +117,22 @@ class KathaBoxViewModel(application: Application) : AndroidViewModel(application
         when {
             error != null -> CatalogUiState.Error(error)
             catalog == null -> CatalogUiState.Loading
-            else -> CatalogUiState.Ready(
-                user = catalog.userProfile,
-                banner = catalog.banner,
-                categories = catalog.categories,
-                authors = catalog.authors,
-                books = catalog.books,
-                notifications = catalog.notifications,
-                selectedCategory = category,
-                searchQuery = query,
-                selectedAuthorId = authorId,
-                prefs = prefs
-            )
+            else -> {
+                val combinedBooks = prefs.userAddedBooks + catalog.books
+                CatalogUiState.Ready(
+                    user = catalog.userProfile,
+                    banner = catalog.banner,
+                    categories = catalog.categories,
+                    authors = catalog.authors,
+                    books = combinedBooks,
+                    notifications = catalog.notifications,
+                    selectedCategory = category,
+                    searchQuery = query,
+                    selectedAuthorId = authorId,
+                    liveMockJsonPreview = repository.serializeBooksToPrettyJson(combinedBooks),
+                    prefs = prefs
+                )
+            }
         }
     }.stateIn(
         viewModelScope,
@@ -152,6 +163,93 @@ class KathaBoxViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun switchRole(role: AppRole) {
+        viewModelScope.launch {
+            repository.setActiveRole(role)
+            _toastMessage.value = "Switched to ${role.label}"
+        }
+    }
+
+    fun addBookToMockData(
+        title: String,
+        authorName: String,
+        category: String,
+        priceInr: Int,
+        coverUrl: String,
+        audioUrl: String,
+        chapterTitle: String,
+        chapterText: String,
+        onAdded: (String) -> Unit
+    ) {
+        viewModelScope.launch {
+            val timestamp = System.currentTimeMillis()
+            val bookId = "bk_custom_$timestamp"
+            val newBook = Book(
+                id = bookId,
+                title = title.trim(),
+                subtitle = "Published via KathaBox Creator Studio",
+                authorId = "auth_custom",
+                authorName = authorName.trim(),
+                narratorName = authorName.trim(),
+                category = category,
+                priceInr = priceInr.coerceAtLeast(1),
+                originalPriceInr = (priceInr * 2).coerceAtLeast(199),
+                rating = 5.0,
+                reviewsCount = 1,
+                chaptersCountLabel = "2 Chapters",
+                durationLabel = "18 Min",
+                readTimeLabel = "12 Min Read",
+                coverPath = coverUrl.trim().ifBlank {
+                    "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=80"
+                },
+                fallbackCoverPath = "file:///android_asset/mock_data/images/cover_creative.jpg",
+                accentHex = "#FF6B35",
+                supportsAudio = true,
+                supportsRead = true,
+                description = chapterText.take(220),
+                isUserAdded = true,
+                chapters = listOf(
+                    Chapter(
+                        id = "${bookId}_ch_1",
+                        number = 1,
+                        title = chapterTitle.trim().ifBlank { "Chapter 1: Opening" },
+                        durationLabel = "3 Min 15 Sec",
+                        durationSeconds = 195,
+                        readMinutes = 4,
+                        isPreviewFree = true,
+                        audioUrl = audioUrl.trim().ifBlank {
+                            "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        },
+                        contentText = chapterText.trim()
+                    ),
+                    Chapter(
+                        id = "${bookId}_ch_2",
+                        number = 2,
+                        title = "Chapter 2: Full Edition",
+                        durationLabel = "4 Min 10 Sec",
+                        durationSeconds = 250,
+                        readMinutes = 5,
+                        isPreviewFree = false,
+                        audioUrl = audioUrl.trim().ifBlank {
+                            "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+                        },
+                        contentText = "${chapterText.trim()}\n\nThank you for unlocking the complete edition of $title by $authorName on KathaBox."
+                    )
+                )
+            )
+            repository.addCustomBookToMockData(newBook)
+            _toastMessage.value = "Added \"$title\" (₹$priceInr) to Mock Data!"
+            onAdded(bookId)
+        }
+    }
+
+    fun removeCustomBook(bookId: String) {
+        viewModelScope.launch {
+            repository.removeCustomBook(bookId)
+            _toastMessage.value = "Removed book from Mock Data"
+        }
+    }
+
     fun selectCategory(category: String) {
         selectedCategoryFlow.value = category
     }
@@ -162,12 +260,6 @@ class KathaBoxViewModel(application: Application) : AndroidViewModel(application
 
     fun selectAuthorFilter(authorId: String?) {
         selectedAuthorIdFlow.value = if (selectedAuthorIdFlow.value == authorId) null else authorId
-    }
-
-    fun clearFilters() {
-        selectedCategoryFlow.value = "All"
-        selectedAuthorIdFlow.value = null
-        searchQueryFlow.value = ""
     }
 
     fun toggleSaved(bookId: String) {
@@ -202,6 +294,10 @@ class KathaBoxViewModel(application: Application) : AndroidViewModel(application
             return
         }
         playerManager.playChapter(book, chapter)
+    }
+
+    fun setAudioEngineMode(mode: AudioEngineMode) {
+        playerManager.setEngineMode(mode)
     }
 
     fun markChapterRead(chapterId: String) {

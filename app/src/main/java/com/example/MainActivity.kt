@@ -15,10 +15,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AddBox
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.LibraryBooks
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.rounded.AddBox
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.LibraryBooks
@@ -59,6 +61,7 @@ import com.example.ui.screens.AudioPlayerScreen
 import com.example.ui.screens.AuthorsDirectoryScreen
 import com.example.ui.screens.BookDetailsScreen
 import com.example.ui.screens.BookReaderScreen
+import com.example.ui.screens.CreatorAndMockDataScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LibraryScreen
 import com.example.ui.screens.ProfileScreen
@@ -74,6 +77,7 @@ private object Routes {
     const val HOME = "home"
     const val SAVED = "saved"
     const val LIBRARY = "library"
+    const val STUDIO = "studio"
     const val PROFILE = "profile"
     const val AUTHORS = "authors"
     const val BOOK_DETAILS = "book_details/{bookId}"
@@ -134,7 +138,7 @@ private fun KathaBoxAppRoot(
         }
     }
 
-    val topLevelRoutes = setOf(Routes.HOME, Routes.SAVED, Routes.LIBRARY, Routes.PROFILE)
+    val topLevelRoutes = setOf(Routes.HOME, Routes.SAVED, Routes.LIBRARY, Routes.STUDIO, Routes.PROFILE)
     val showBottomNav = currentRoute in topLevelRoutes && uiState is CatalogUiState.Ready
     val showMiniPlayer = showBottomNav && playbackState.currentBook != null
 
@@ -143,6 +147,7 @@ private fun KathaBoxAppRoot(
             BottomNavItem(Routes.HOME, "Home", Icons.Rounded.Home, Icons.Outlined.Home),
             BottomNavItem(Routes.SAVED, "Saved", Icons.Rounded.Bookmark, Icons.Outlined.BookmarkBorder),
             BottomNavItem(Routes.LIBRARY, "Library", Icons.Rounded.LibraryBooks, Icons.Outlined.LibraryBooks),
+            BottomNavItem(Routes.STUDIO, "Studio", Icons.Rounded.AddBox, Icons.Outlined.AddBox),
             BottomNavItem(Routes.PROFILE, "Profile", Icons.Rounded.Person, Icons.Outlined.Person)
         )
     }
@@ -266,6 +271,15 @@ private fun KathaBoxAppRoot(
                             onOpenAllAuthors = {
                                 navController.navigate(Routes.AUTHORS)
                             },
+                            onOpenCreatorStudio = {
+                                navController.navigate(Routes.STUDIO) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
                             onMarkNotificationRead = viewModel::markNotificationRead
                         )
                     }
@@ -311,11 +325,33 @@ private fun KathaBoxAppRoot(
                         )
                     }
 
+                    composable(Routes.STUDIO) {
+                        CreatorAndMockDataScreen(
+                            state = uiState,
+                            onSwitchRole = viewModel::switchRole,
+                            onAddBook = viewModel::addBookToMockData,
+                            onRemoveCustomBook = viewModel::removeCustomBook,
+                            onOpenBookDetails = { bookId ->
+                                navController.navigate(Routes.bookDetails(bookId))
+                            }
+                        )
+                    }
+
                     composable(Routes.PROFILE) {
                         ProfileScreen(
                             state = uiState,
                             onTopUpWallet = viewModel::topUpWallet,
                             onToggleDarkMode = viewModel::setDarkMode,
+                            onSwitchRole = viewModel::switchRole,
+                            onOpenCreatorStudio = {
+                                navController.navigate(Routes.STUDIO) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
                             onUpdateProfile = viewModel::updateProfile,
                             onOpenBookDetails = { bookId ->
                                 navController.navigate(Routes.bookDetails(bookId))
@@ -396,6 +432,7 @@ private fun KathaBoxAppRoot(
                                 val next = speeds[(idx + 1) % speeds.size]
                                 viewModel.playerManager.setSpeed(next)
                             },
+                            onSelectEngineMode = viewModel::setAudioEngineMode,
                             onSelectChapter = { book, chapter ->
                                 viewModel.playChapter(book, chapter)
                             },

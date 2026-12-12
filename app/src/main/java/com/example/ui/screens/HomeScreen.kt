@@ -78,6 +78,7 @@ fun HomeScreen(
     onOpenBookDetails: (String) -> Unit,
     onOpenProfile: () -> Unit,
     onOpenAllAuthors: () -> Unit,
+    onOpenCreatorStudio: () -> Unit,
     onMarkNotificationRead: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -111,6 +112,7 @@ fun HomeScreen(
                 ) {
                     KathaAsyncImage(
                         modelPath = state.displayAvatar,
+                        fallbackPath = state.user.fallbackAvatarPath,
                         contentDescription = "Profile photo of ${state.displayName}",
                         modifier = Modifier
                             .size(44.dp)
@@ -126,14 +128,32 @@ fun HomeScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "Wallet ₹${state.walletBalanceInr} • ${state.prefs.purchasedBookIds.size} books owned",
+                            text = "${state.activeRole.label} • Wallet ₹${state.walletBalanceInr}",
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Surface(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(16.dp))
+                            .clickable(onClick = onOpenCreatorStudio)
+                            .testTag("home_studio_pill"),
+                        shape = RoundedCornerShape(16.dp),
+                        color = BrandIndigoSoft
+                    ) {
+                        Text(
+                            text = "+ Mock",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = BrandIndigo,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 11.dp)
+                        )
+                    }
+
                     Surface(
                         modifier = Modifier
                             .size(44.dp)
@@ -458,6 +478,7 @@ private fun AuthorAvatarItem(
         ) {
             KathaAsyncImage(
                 modelPath = author.avatarPath,
+                fallbackPath = author.fallbackAvatarPath,
                 contentDescription = author.fullName,
                 modifier = Modifier.fillMaxSize(),
                 shape = RoundedCornerShape(18.dp),
@@ -502,6 +523,7 @@ fun BookCatalogCard(
         ) {
             KathaAsyncImage(
                 modelPath = book.coverPath,
+                fallbackPath = book.fallbackCoverPath,
                 contentDescription = book.title,
                 modifier = Modifier.size(84.dp),
                 shape = RoundedCornerShape(16.dp)

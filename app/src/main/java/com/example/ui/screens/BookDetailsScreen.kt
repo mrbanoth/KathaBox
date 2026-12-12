@@ -257,6 +257,7 @@ fun BookDetailsScreen(
                 ) {
                     KathaAsyncImage(
                         modelPath = book.coverPath,
+                        fallbackPath = book.fallbackCoverPath,
                         contentDescription = book.title,
                         modifier = Modifier.fillMaxSize(),
                         shape = RoundedCornerShape(22.dp)

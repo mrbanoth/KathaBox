@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -30,6 +29,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.audio.AudioEngineMode
 import com.example.audio.AudioPlaybackState
 import com.example.data.model.Book
 import com.example.data.model.Chapter
@@ -68,6 +69,7 @@ fun AudioPlayerScreen(
     onSkipNext: () -> Unit,
     onToggleShuffle: () -> Unit,
     onCycleSpeed: () -> Unit,
+    onSelectEngineMode: (AudioEngineMode) -> Unit,
     onSelectChapter: (Book, Chapter) -> Unit,
     onSwitchToReader: (Book, Chapter) -> Unit
 ) {
@@ -133,7 +135,7 @@ fun AudioPlayerScreen(
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "Now Listening",
+                    text = if (playbackState.isBuffering) "Buffering Stream..." else "Now Listening",
                     style = MaterialTheme.typography.labelMedium,
                     color = BrandCoral
                 )
@@ -173,23 +175,55 @@ fun AudioPlayerScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(14.dp))
+
+        // Real-Time Audio Stream vs Voice Narration Switcher
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surfaceVariant
+        ) {
+            Row(modifier = Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                listOf(
+                    AudioEngineMode.STREAM_MP3 to "Studio MP3 Stream",
+                    AudioEngineMode.VOICE_TTS to "Voice Narration (TTS)"
+                ).forEach { (mode, label) ->
+                    val selected = playbackState.engineMode == mode
+                    Surface(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { onSelectEngineMode(mode) },
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (selected) BrandIndigo else Color.Transparent
+                    ) {
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                        )
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(18.dp))
 
         // Large Cover Art
         Surface(
-            modifier = Modifier.size(264.dp),
+            modifier = Modifier.size(236.dp),
             shape = RoundedCornerShape(28.dp),
             shadowElevation = 12.dp
         ) {
             KathaAsyncImage(
                 modelPath = book.coverPath,
+                fallbackPath = book.fallbackCoverPath,
                 contentDescription = book.title,
                 modifier = Modifier.fillMaxSize(),
                 shape = RoundedCornerShape(28.dp)
             )
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
         Text(
             text = chapter.title,
@@ -198,7 +232,7 @@ fun AudioPlayerScreen(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "Narrated by ${book.narratorName} • Chapter ${chapter.number} of ${book.chapters.size}",
             style = MaterialTheme.typography.bodyMedium,
@@ -206,7 +240,16 @@ fun AudioPlayerScreen(
             textAlign = TextAlign.Center
         )
 
-        Spacer(modifier = Modifier.height(20.dp))
+        if (playbackState.streamErrorMessage != null) {
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = playbackState.streamErrorMessage,
+                style = MaterialTheme.typography.labelSmall,
+                color = BrandIndigo
+            )
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
 
         // Scrubber
         Slider(
@@ -237,7 +280,7 @@ fun AudioPlayerScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         // Transport Controls
         Row(
@@ -279,12 +322,20 @@ fun AudioPlayerScreen(
                 shadowElevation = 8.dp
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = if (playbackState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                        contentDescription = if (playbackState.isPlaying) "Pause" else "Play",
-                        tint = Color.White,
-                        modifier = Modifier.size(36.dp)
-                    )
+                    if (playbackState.isBuffering) {
+                        CircularProgressIndicator(
+                            color = Color.White,
+                            strokeWidth = 3.dp,
+                            modifier = Modifier.size(28.dp)
+                        )
+                    } else {
+                        Icon(
+                            imageVector = if (playbackState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            contentDescription = if (playbackState.isPlaying) "Pause" else "Play",
+                            tint = Color.White,
+                            modifier = Modifier.size(36.dp)
+                        )
+                    }
                 }
             }
 
@@ -318,7 +369,7 @@ fun AudioPlayerScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         // Quick chapter switcher pills
         Row(
@@ -336,7 +387,7 @@ fun AudioPlayerScreen(
                 color = BrandCoral
             )
         }
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         LazyRow(
             contentPadding = PaddingValues(end = 12.dp),

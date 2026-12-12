@@ -64,6 +64,8 @@ fun ProfileScreen(
     state: CatalogUiState.Ready,
     onTopUpWallet: (Int) -> Unit,
     onToggleDarkMode: (Boolean) -> Unit,
+    onSwitchRole: (com.example.data.repository.AppRole) -> Unit,
+    onOpenCreatorStudio: () -> Unit,
     onUpdateProfile: (name: String, avatarPath: String) -> Unit,
     onOpenBookDetails: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -82,7 +84,28 @@ fun ProfileScreen(
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         item {
-            Text("Profile", style = MaterialTheme.typography.headlineMedium)
+            Text("Profile & Roles", style = MaterialTheme.typography.headlineMedium)
+        }
+
+        // Dual Role Toggle Pill
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                RoleTogglePill(
+                    activeRole = state.activeRole,
+                    onSwitchRole = onSwitchRole
+                )
+                Button(
+                    onClick = onOpenCreatorStudio,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = BrandIndigoSoft,
+                        contentColor = BrandIndigo
+                    )
+                ) {
+                    Text("Open Mock Data Viewer & Add Book Studio", fontWeight = FontWeight.Bold)
+                }
+            }
         }
 
         // Profile Card with Coil shimmer avatar
@@ -100,6 +123,7 @@ fun ProfileScreen(
                 ) {
                     KathaAsyncImage(
                         modelPath = state.displayAvatar,
+                        fallbackPath = state.user.fallbackAvatarPath,
                         contentDescription = "Profile photo",
                         modifier = Modifier
                             .size(72.dp)

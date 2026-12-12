@@ -1,60 +1,56 @@
 # KathaBox — Audiobooks & Readable Books (INR ₹99)
 
-KathaBox is a modern Jetpack Compose Android application combining **Audiobooks** (powered by on-device Android `TextToSpeech` narration) and **Readable E-Books** (with Light, Sepia, and Dark reading themes and adjustable serif typography), priced in **INR (₹)** starting at **₹79–₹99**.
+**Pre-built Android APK:** [`apk/KathaBox-debug.apk`](apk/KathaBox-debug.apk)
 
-## Features
-
-- **Home & Discovery**: Greeting header with Coil-loaded profile avatar, hero banner, horizontal Authors spotlight (`See All` directory), category filter tabs (`All`, `Fiction`, `Self-Help`, `Business`, `Sci-Fi`), live search, and notifications sheet.
-- **Book Details & Chapter Locking**: Media preview player card with scrubber and playback controls, `Chapters` / `Descriptions` segmented pill tabs, free preview chapters, and locked premium chapters.
-- **₹99 INR Checkout Flow**: Unlock full audiobooks & e-books using **KathaBox Wallet (₹ INR)**, **UPI**, or **Card** with instant chapter unlocking persisted in DataStore.
-- **Audio Player**: Fullscreen audiobook player with real `TextToSpeech` narration, chapter skipping, shuffle, seek bar, and variable playback speeds (`1.0x`, `1.25x`, `1.5x`, `2.0x`), plus a persistent mini-player bar.
-- **Readable Book Mode**: Distraction-free chapter reader using bundled `Lora` serif font, customizable text size (`14sp`–`26sp`), and `Light` / `Sepia` / `Dark` reading themes.
-- **Saved, Library & Profile**: Bookmarks shelf, owned books library with chapter completion tracking, profile image loading & avatar switcher, wallet ₹500 top-up, and dark mode toggle.
-
-## Mock Data Structure
-
-All catalog content, authors, chapters, notifications, and initial user profile data live in:
-
-- `app/src/main/assets/mock_data/kathabox_catalog.json`
-- `app/src/main/assets/mock_data/images/` (cover art, hero banner artwork, user profile avatar, and author portraits)
-
-Images are loaded asynchronously via **Coil** (`file:///android_asset/mock_data/images/...`) with animated shimmer loading skeletons.
+KathaBox is a Jetpack Compose Android app featuring **real-time HTTPS images**, **real-time MP3 audio streaming + TextToSpeech narration**, **readable serif e-books**, **INR (₹) pricing starting at ₹79–₹99**, and **Dual Roles (`Reader / Listener` & `Author / Publisher`)** with a live **Mock Data JSON Viewer & Add Book Studio**.
 
 ---
 
-## How to Build & Download the `.apk` File
+## Pre-Built `.apk` Download
 
-### Option 1: Download `.apk` Directly from AI Studio
-1. Open the **Settings / Export** menu in Google AI Studio.
-2. Select **Build / Generate APK** (choose `.apk` instead of `.aab`).
-3. Wait for the cloud Gradle build to finish and click **Download `.apk`** to save it directly to your device.
+The installable `.apk` binary is already generated and saved in this project:
 
-### Option 2: Build `.apk` Locally via Command Line (Gradle)
+- **Direct APK in Repo:** [`apk/KathaBox-debug.apk`](apk/KathaBox-debug.apk)
+- **Gradle Output Path:** `app/build/outputs/apk/debug/app-debug.apk`
 
-Ensure you have **JDK 17** and **Android SDK** configured, then run:
+You can also export/download `.apk` directly from Google AI Studio via **Settings / Export → Generate APK**, or install `apk/KathaBox-debug.apk` directly onto any Android device (Android 7.0+).
 
-#### 1. Build Debug APK (Ready to Install on Any Android Phone)
+---
+
+## Key Features Implemented
+
+### 1. Real-Time Images & Real-Time Audio
+- **Real-Time Images:** Book covers, author portraits, and profile avatars load from live HTTPS URLs via **Coil** with animated shimmer loading skeletons and automatic offline fallback to bundled assets in `app/src/main/assets/mock_data/images/`.
+- **Real-Time Audio (`MediaPlayer` + `TextToSpeech`):**
+  - **Studio MP3 Stream Mode:** Streams real-time MP3 audio tracks via `MediaPlayer` with buffering state, seek slider, chapter skipping, shuffle, and `1.0x`–`2.0x` speed control.
+  - **Voice Narration (TTS) Mode:** Speaks the full chapter text aloud via Android `TextToSpeech`, and automatically falls back if offline.
+- **Readable Book Mode:** Distraction-free chapter reader using bundled `Lora` serif typography with `Light`, `Sepia`, and `Dark` themes and adjustable text size (`14sp`–`26sp`).
+
+### 2. Both Roles (`Reader / Listener` & `Author / Publisher`)
+Switch seamlessly between roles in **Profile & Roles** or inside the **Studio** tab:
+- **Reader / Listener Role:** Browse categories, unlock full books for **₹99 INR** (via KathaBox Wallet, UPI, or Card), bookmark favorites, listen to audio, and read chapters.
+- **Author / Publisher Role (Studio Tab):**
+  - **Add Book to Mock Data:** Publish new audiobooks & readable books with custom Title, Author, Category, INR price, real-time Cover Image URL, real-time MP3 Audio URL, and Chapter text—then immediately open, listen, read, or purchase your added book!
+  - **Live Mock JSON Viewer:** Inspect the active JSON catalog (`assets/mock_data/kathabox_catalog.json` merged with newly added books) directly inside the app.
+  - **Permissions Panel:** Shows `INTERNET`, `ACCESS_NETWORK_STATE`, and interactive Android 13+ runtime `POST_NOTIFICATIONS` permission request.
+
+---
+
+## Mock Data Folder
+- `app/src/main/assets/mock_data/kathabox_catalog.json` — Complete JSON catalog with user profile, INR pricing, authors, books, chapters, real-time image/audio URLs, and notifications.
+- `app/src/main/assets/mock_data/images/` — Local fallback artwork and hero illustrations.
+
+---
+
+## Build `.apk` Manually via Gradle
+
 ```bash
+# Build Debug APK -> app/build/outputs/apk/debug/app-debug.apk
 ./gradlew assembleDebug
-```
-**Output `.apk` location:**
-```text
-app/build/outputs/apk/debug/app-debug.apk
-```
 
-#### 2. Build Release APK
-Set your keystore environment variables (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`) and run:
-```bash
-./gradlew assembleRelease
-```
-**Output `.apk` location:**
-```text
-app/build/outputs/apk/release/app-release.apk
-```
+# Copy to root apk folder
+cp app/build/outputs/apk/debug/app-debug.apk apk/KathaBox-debug.apk
 
-### Installing the `.apk` on an Android Device
-- Transfer `app-debug.apk` to your Android phone, tap the file, and allow **Install from unknown sources** when prompted; or
-- Connect via USB debugging and run:
-```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+# Install onto a connected Android phone
+adb install -r apk/KathaBox-debug.apk
 ```

@@ -95,6 +95,7 @@ fun KathaAsyncImage(
     modelPath: String,
     contentDescription: String?,
     modifier: Modifier = Modifier,
+    fallbackPath: String? = null,
     shape: Shape = RoundedCornerShape(16.dp),
     contentScale: ContentScale = ContentScale.Crop
 ) {
@@ -117,18 +118,30 @@ fun KathaAsyncImage(
             )
         },
         error = {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(BrandCoralSoft),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.AutoStories,
-                    contentDescription = null,
-                    tint = BrandCoral,
-                    modifier = Modifier.size(28.dp)
+            if (!fallbackPath.isNullOrBlank() && fallbackPath != modelPath) {
+                SubcomposeAsyncImage(
+                    model = ImageRequest.Builder(context)
+                        .data(fallbackPath)
+                        .crossfade(200)
+                        .build(),
+                    contentDescription = contentDescription,
+                    contentScale = contentScale,
+                    modifier = Modifier.fillMaxSize()
                 )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(BrandCoralSoft),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.AutoStories,
+                        contentDescription = null,
+                        tint = BrandCoral,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
             }
         }
     )
@@ -230,6 +243,7 @@ fun MiniAudioPlayerBar(
             ) {
                 KathaAsyncImage(
                     modelPath = book.coverPath,
+                    fallbackPath = book.fallbackCoverPath,
                     contentDescription = book.title,
                     modifier = Modifier.size(44.dp),
                     shape = RoundedCornerShape(12.dp)
